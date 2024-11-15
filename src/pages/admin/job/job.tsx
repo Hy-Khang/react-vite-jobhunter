@@ -4,12 +4,12 @@ import { IJob } from "@/types/backend";
 import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { ActionType, ProColumns, ProFormSelect } from '@ant-design/pro-components';
 import { Button, Popconfirm, Space, Tag, message, notification } from "antd";
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import dayjs from 'dayjs';
 import { callDeleteJob } from "@/config/api";
 import queryString from 'query-string';
 import { useNavigate } from "react-router-dom";
-import { fetchJob } from "@/redux/slice/jobSlide";
+import { fetchJob, fetchJobByCompany } from "@/redux/slice/jobSlide";
 import Access from "@/components/share/access";
 import { ALL_PERMISSIONS } from "@/config/permissions";
 import { sfIn } from "spring-filter-query-builder";
@@ -22,6 +22,9 @@ const JobPage = () => {
     const jobs = useAppSelector(state => state.job.result);
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+
+    // modify
+    const role = useAppSelector(state => state.account.user.role);
 
     const handleDeleteJob = async (id: string | undefined) => {
         if (id) {
@@ -140,7 +143,7 @@ const JobPage = () => {
             render: (_value, entity, _index, _action) => (
                 <Space>
                     < Access
-                        permission={ALL_PERMISSIONS.JOBS.UPDATE}
+                        permission={[ALL_PERMISSIONS.JOBS.UPDATE]}
                         hideChildren
                     >
                         <EditOutlined
@@ -155,7 +158,7 @@ const JobPage = () => {
                         />
                     </Access >
                     <Access
-                        permission={ALL_PERMISSIONS.JOBS.DELETE}
+                        permission={[ALL_PERMISSIONS.JOBS.DELETE]}
                         hideChildren
                     >
                         <Popconfirm
@@ -230,7 +233,7 @@ const JobPage = () => {
     return (
         <div>
             <Access
-                permission={ALL_PERMISSIONS.JOBS.GET_PAGINATE}
+                permission={[ALL_PERMISSIONS.JOBS.GET_PAGINATE, ALL_PERMISSIONS.JOBS.GET_PAGINATE_BY_COMPANY]}
             >
                 <DataTable<IJob>
                     actionRef={tableRef}
@@ -241,7 +244,8 @@ const JobPage = () => {
                     dataSource={jobs}
                     request={async (params, sort, filter): Promise<any> => {
                         const query = buildQuery(params, sort, filter);
-                        dispatch(fetchJob({ query }))
+                        // dispatch(fetchJob({ query }))
+                        dispatch(role?.name === "SUPER_ADMIN" ? fetchJob({ query }) : fetchJobByCompany({ query }))
                     }}
                     scroll={{ x: true }}
                     pagination={

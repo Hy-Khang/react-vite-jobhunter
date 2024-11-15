@@ -1,7 +1,7 @@
 import ModalCompany from "@/components/admin/company/modal.company";
 import DataTable from "@/components/client/data-table";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { fetchCompany } from "@/redux/slice/companySlide";
+import { fetchCompany, fetchCompanyByUser } from "@/redux/slice/companySlide";
 import { ICompany } from "@/types/backend";
 import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { ActionType, ProColumns } from '@ant-design/pro-components';
@@ -24,6 +24,9 @@ const CompanyPage = () => {
     const meta = useAppSelector(state => state.company.meta);
     const companies = useAppSelector(state => state.company.result);
     const dispatch = useAppDispatch();
+
+    // modify
+    const role = useAppSelector(state => state.account.user.role);
 
     const handleDeleteCompany = async (id: string | undefined) => {
         if (id) {
@@ -101,7 +104,7 @@ const CompanyPage = () => {
             render: (_value, entity, _index, _action) => (
                 <Space>
                     < Access
-                        permission={ALL_PERMISSIONS.COMPANIES.UPDATE}
+                        permission={[ALL_PERMISSIONS.COMPANIES.UPDATE]}
                         hideChildren
                     >
                         <EditOutlined
@@ -117,7 +120,7 @@ const CompanyPage = () => {
                         />
                     </Access >
                     <Access
-                        permission={ALL_PERMISSIONS.COMPANIES.DELETE}
+                        permission={[ALL_PERMISSIONS.COMPANIES.DELETE]}
                         hideChildren
                     >
                         <Popconfirm
@@ -192,7 +195,7 @@ const CompanyPage = () => {
     return (
         <div>
             <Access
-                permission={ALL_PERMISSIONS.COMPANIES.GET_PAGINATE}
+                permission={[ALL_PERMISSIONS.COMPANIES.GET_PAGINATE, ALL_PERMISSIONS.COMPANIES.GET_PAGINATE_BY_USER]}
             >
                 <DataTable<ICompany>
                     actionRef={tableRef}
@@ -203,7 +206,8 @@ const CompanyPage = () => {
                     dataSource={companies}
                     request={async (params, sort, filter): Promise<any> => {
                         const query = buildQuery(params, sort, filter);
-                        dispatch(fetchCompany({ query }))
+                        // dispatch(fetchCompany({ query }))
+                        dispatch(role?.name === "SUPER_ADMIN" ? fetchCompany({ query }) : fetchCompanyByUser({ query }))
                     }}
                     scroll={{ x: true }}
                     pagination={
@@ -219,7 +223,7 @@ const CompanyPage = () => {
                     toolBarRender={(_action, _rows): any => {
                         return (
                             <Access
-                                permission={ALL_PERMISSIONS.COMPANIES.CREATE}
+                                permission={[ALL_PERMISSIONS.COMPANIES.CREATE]}
                                 hideChildren
                             >
                                 <Button

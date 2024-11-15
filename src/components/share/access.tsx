@@ -4,7 +4,7 @@ import { useAppSelector } from '@/redux/hooks';
 interface IProps {
     hideChildren?: boolean;
     children: React.ReactNode;
-    permission: { method: string, apiPath: string, module: string };
+    permission: { method: string, apiPath: string, module: string }[];
 }
 
 const Access = (props: IProps) => {
@@ -17,13 +17,18 @@ const Access = (props: IProps) => {
 
     useEffect(() => {
         if (permissions?.length) {
-            const check = permissions.find(item =>
-                item.apiPath === permission.apiPath
-                && item.method === permission.method
-                && item.module === permission.module
+            const check = permissions.some(item =>
+                permission.some(permission =>
+                    item.apiPath === permission.apiPath &&
+                    item.method === permission.method &&
+                    item.module === permission.module)
+                // item.apiPath === permission.apiPath
+                // && item.method === permission.method
+                // && item.module === permission.module
             )
+
             if (check) {
-                setAllow(true)
+                setAllow(true);
             } else
                 setAllow(false);
         }

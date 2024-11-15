@@ -128,7 +128,7 @@ const RolePage = () => {
             render: (_value, entity, _index, _action) => (
                 <Space>
                     <Access
-                        permission={ALL_PERMISSIONS.ROLES.UPDATE}
+                        permission={[ALL_PERMISSIONS.ROLES.UPDATE]}
                         hideChildren
                     >
                         <EditOutlined
@@ -144,7 +144,7 @@ const RolePage = () => {
                         />
                     </Access>
                     <Access
-                        permission={ALL_PERMISSIONS.ROLES.DELETE}
+                        permission={[ALL_PERMISSIONS.ROLES.DELETE]}
                         hideChildren
                     >
                         <Popconfirm
@@ -209,7 +209,7 @@ const RolePage = () => {
     return (
         <div>
             <Access
-                permission={ALL_PERMISSIONS.ROLES.GET_PAGINATE}
+                permission={[ALL_PERMISSIONS.ROLES.GET_PAGINATE]}
             >
                 <DataTable<IRole>
                     actionRef={tableRef}

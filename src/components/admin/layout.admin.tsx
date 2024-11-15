@@ -31,6 +31,7 @@ const LayoutAdmin = () => {
     const user = useAppSelector(state => state.account.user);
 
     const permissions = useAppSelector(state => state.account.user.role.permissions);
+
     const [menuItems, setMenuItems] = useState<MenuProps['items']>([]);
 
     const navigate = useNavigate();
@@ -42,7 +43,9 @@ const LayoutAdmin = () => {
 
             const viewCompany = permissions?.find(item =>
                 item.apiPath === ALL_PERMISSIONS.COMPANIES.GET_PAGINATE.apiPath
-                && item.method === ALL_PERMISSIONS.COMPANIES.GET_PAGINATE.method
+                && item.method === ALL_PERMISSIONS.COMPANIES.GET_PAGINATE.method ||
+                (item.apiPath === ALL_PERMISSIONS.COMPANIES.GET_PAGINATE_BY_USER.apiPath
+                    && item.method === ALL_PERMISSIONS.COMPANIES.GET_PAGINATE_BY_USER.method)
             )
 
             const viewUser = permissions?.find(item =>
@@ -51,13 +54,17 @@ const LayoutAdmin = () => {
             )
 
             const viewJob = permissions?.find(item =>
-                item.apiPath === ALL_PERMISSIONS.JOBS.GET_PAGINATE.apiPath
-                && item.method === ALL_PERMISSIONS.JOBS.GET_PAGINATE.method
+                (item.apiPath === ALL_PERMISSIONS.JOBS.GET_PAGINATE.apiPath
+                    && item.method === ALL_PERMISSIONS.JOBS.GET_PAGINATE.method) ||
+                (item.apiPath === ALL_PERMISSIONS.JOBS.GET_PAGINATE_BY_COMPANY.apiPath
+                    && item.method === ALL_PERMISSIONS.JOBS.GET_PAGINATE_BY_COMPANY.method)
             )
 
             const viewResume = permissions?.find(item =>
-                item.apiPath === ALL_PERMISSIONS.RESUMES.GET_PAGINATE.apiPath
-                && item.method === ALL_PERMISSIONS.RESUMES.GET_PAGINATE.method
+                (item.apiPath === ALL_PERMISSIONS.RESUMES.GET_PAGINATE.apiPath
+                    && item.method === ALL_PERMISSIONS.RESUMES.GET_PAGINATE.method) ||
+                (item.apiPath === ALL_PERMISSIONS.RESUMES.GET_PAGINATE_BY_COMPANY.apiPath
+                    && item.method === ALL_PERMISSIONS.RESUMES.GET_PAGINATE_BY_COMPANY.method)
             )
 
             const viewRole = permissions?.find(item =>

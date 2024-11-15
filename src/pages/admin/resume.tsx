@@ -7,7 +7,7 @@ import { useState, useRef } from 'react';
 import dayjs from 'dayjs';
 import { callDeleteResume } from "@/config/api";
 import queryString from 'query-string';
-import { fetchResume } from "@/redux/slice/resumeSlide";
+import { fetchResume, fetchResumeByCompany } from "@/redux/slice/resumeSlide";
 import ViewDetailResume from "@/components/admin/resume/view.resume";
 import { ALL_PERMISSIONS } from "@/config/permissions";
 import Access from "@/components/share/access";
@@ -21,6 +21,9 @@ const ResumePage = () => {
     const meta = useAppSelector(state => state.resume.meta);
     const resumes = useAppSelector(state => state.resume.result);
     const dispatch = useAppDispatch();
+
+    // modify
+    const role = useAppSelector(state => state.account.user.role);
 
     const [dataInit, setDataInit] = useState<IResume | null>(null);
     const [openViewDetail, setOpenViewDetail] = useState<boolean>(false);
@@ -200,7 +203,7 @@ const ResumePage = () => {
     return (
         <div>
             <Access
-                permission={ALL_PERMISSIONS.RESUMES.GET_PAGINATE}
+                permission={[ALL_PERMISSIONS.RESUMES.GET_PAGINATE, ALL_PERMISSIONS.RESUMES.GET_PAGINATE_BY_COMPANY]}
             >
                 <DataTable<IResume>
                     actionRef={tableRef}
@@ -211,7 +214,8 @@ const ResumePage = () => {
                     dataSource={resumes}
                     request={async (params, sort, filter): Promise<any> => {
                         const query = buildQuery(params, sort, filter);
-                        dispatch(fetchResume({ query }))
+                        // dispatch(fetchResume({ query }))
+                        dispatch(role?.name === "SUPER_ADMIN" ? fetchResume({ query }) : fetchResumeByCompany({ query }))
                     }}
                     scroll={{ x: true }}
                     pagination={

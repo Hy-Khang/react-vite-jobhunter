@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { callFetchJob, callFetchResume } from '@/config/api';
+import { callFetchJob, callFetchResume, callFetchResumeByCompany } from '@/config/api';
 import { IResume } from '@/types/backend';
 
 interface IState {
@@ -21,6 +21,13 @@ export const fetchResume = createAsyncThunk(
     }
 )
 
+export const fetchResumeByCompany = createAsyncThunk(
+    'resume/fetchResumeByCompany',
+    async ({ query }: { query: string }) => {
+        const response = await callFetchResumeByCompany(query);
+        return response;
+    }
+)
 
 const initialState: IState = {
     isFetching: true,
@@ -61,6 +68,31 @@ export const resumeSlide = createSlice({
         })
 
         builder.addCase(fetchResume.fulfilled, (state, action) => {
+            if (action.payload && action.payload.data) {
+                state.isFetching = false;
+                state.meta = action.payload.data.meta;
+                state.result = action.payload.data.result;
+            }
+            // Add user to the state array
+
+            // state.courseOrder = action.payload;
+        })
+
+
+        // Add reducers for additional action types here, and handle loading state as needed
+        builder.addCase(fetchResumeByCompany.pending, (state, action) => {
+            state.isFetching = true;
+            // Add user to the state array
+            // state.courseOrder = action.payload;
+        })
+
+        builder.addCase(fetchResumeByCompany.rejected, (state, action) => {
+            state.isFetching = false;
+            // Add user to the state array
+            // state.courseOrder = action.payload;
+        })
+
+        builder.addCase(fetchResumeByCompany.fulfilled, (state, action) => {
             if (action.payload && action.payload.data) {
                 state.isFetching = false;
                 state.meta = action.payload.data.meta;
