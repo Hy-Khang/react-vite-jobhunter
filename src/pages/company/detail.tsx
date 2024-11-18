@@ -19,8 +19,8 @@ const ClientCompanyDetailPage = (props: any) => {
 
     useEffect(() => {
         const init = async () => {
+            setIsLoading(true)
             if (id) {
-                setIsLoading(true)
                 const res = await callFetchCompanyById(id);
                 if (res?.data) {
                     setCompanyDetail(res.data)

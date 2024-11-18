@@ -140,8 +140,8 @@ export const callFetchJobById = (id: string) => {
     return axios.get<IBackendRes<IJob>>(`/api/v1/jobs/${id}`);
 }
 
-export const callFetchJobByCompanyId = (id: string) => {
-    return axios.get<IBackendRes<IModelPaginate<IJob>>>(`/api/v1/jobs/by-company/${id}`);
+export const callFetchJobByCompanyId = (companyId: string, query: string) => {
+    return axios.get<IBackendRes<IModelPaginate<IJob>>>(`/api/v1/jobs/by-company/${companyId}?${query}`);
 }
 
 export const callFetchJobByUserCompany = (query: string) => {

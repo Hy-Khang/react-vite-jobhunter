@@ -9,7 +9,7 @@ import dayjs from 'dayjs';
 import { callDeleteJob } from "@/config/api";
 import queryString from 'query-string';
 import { useNavigate } from "react-router-dom";
-import { fetchJob, fetchJobByCompany } from "@/redux/slice/jobSlide";
+import { fetchJob, fetchJobByUserCompany } from "@/redux/slice/jobSlide";
 import Access from "@/components/share/access";
 import { ALL_PERMISSIONS } from "@/config/permissions";
 import { sfIn } from "spring-filter-query-builder";
@@ -245,7 +245,7 @@ const JobPage = () => {
                     request={async (params, sort, filter): Promise<any> => {
                         const query = buildQuery(params, sort, filter);
                         // dispatch(fetchJob({ query }))
-                        dispatch(role?.name === "SUPER_ADMIN" ? fetchJob({ query }) : fetchJobByCompany({ query }))
+                        dispatch(role?.name === "SUPER_ADMIN" ? fetchJob({ query }) : fetchJobByUserCompany({ query }))
                     }}
                     scroll={{ x: true }}
                     pagination={

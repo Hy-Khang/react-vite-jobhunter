@@ -66,6 +66,7 @@ const JobCard = (props: IProps) => {
         }
 
         const res = await callFetchJob(query);
+        console.log(">>> check res:", res);
         if (res && res.data) {
             setDisplayJob(res.data.result);
             setTotal(res.data.meta.total)

@@ -21,14 +21,13 @@ export const fetchJob = createAsyncThunk(
     }
 )
 
-export const fetchJobByCompany = createAsyncThunk(
-    'job/fetchJobByCompany',
+export const fetchJobByUserCompany = createAsyncThunk(
+    'job/fetchJobByUserCompany',
     async ({ query }: { query: string }) => {
         const response = await callFetchJobByUserCompany(query);
         return response;
     }
 )
-
 
 const initialState: IState = {
     isFetching: true,
@@ -81,19 +80,19 @@ export const jobSlide = createSlice({
 
 
         // Add reducers for additional action types here, and handle loading state as needed
-        builder.addCase(fetchJobByCompany.pending, (state, action) => {
+        builder.addCase(fetchJobByUserCompany.pending, (state, action) => {
             state.isFetching = true;
             // Add user to the state array
             // state.courseOrder = action.payload;
         })
 
-        builder.addCase(fetchJobByCompany.rejected, (state, action) => {
+        builder.addCase(fetchJobByUserCompany.rejected, (state, action) => {
             state.isFetching = false;
             // Add user to the state array
             // state.courseOrder = action.payload;
         })
 
-        builder.addCase(fetchJobByCompany.fulfilled, (state, action) => {
+        builder.addCase(fetchJobByUserCompany.fulfilled, (state, action) => {
             if (action.payload && action.payload.data) {
                 state.isFetching = false;
                 state.meta = action.payload.data.meta;

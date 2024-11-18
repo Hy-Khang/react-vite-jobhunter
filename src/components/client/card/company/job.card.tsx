@@ -1,4 +1,4 @@
-import { callFetchJob } from '@/config/api';
+import { callFetchJob, callFetchJobByCompanyId } from '@/config/api';
 import { convertSlug, getLocationName } from '@/config/utils';
 import { IJob } from '@/types/backend';
 import { EnvironmentOutlined, ThunderboltOutlined } from '@ant-design/icons';
@@ -33,47 +33,28 @@ const JobCard = (props: IProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const location = useLocation();
 
+    let params = new URLSearchParams(location.search);
+    const id = params?.get("id"); // job id
+
     useEffect(() => {
         fetchJob();
-    }, [current, pageSize, filter, sortQuery, location]);
+    }, [id, current, pageSize, filter, sortQuery, location]);
 
     const fetchJob = async () => {
         setIsLoading(true)
         let query = `page=${current}&size=${pageSize}`;
-        if (filter) {
-            query += `&${filter}`;
-        }
-        if (sortQuery) {
-            query += `&${sortQuery}`;
-        }
 
-        //check query string
-        const queryLocation = searchParams.get("location");
-        const querySkills = searchParams.get("skills")
-        if (queryLocation || querySkills) {
-            let q = "";
-            if (queryLocation) {
-                q = sfIn("location", queryLocation.split(",")).toString();
+        if (id) {
+            const res = await callFetchJobByCompanyId(id, query);
+            console.log(">>> check res:", res);
+            if (res?.data) {
+                setDisplayJob(res.data.result);
+                setTotal(res.data.meta.total);
             }
-
-            if (querySkills) {
-                q = queryLocation ?
-                    q + " and " + `${sfIn("skills", querySkills.split(","))}`
-                    : `${sfIn("skills", querySkills.split(","))}`;
-            }
-
-            query += `&filter=${encodeURIComponent(q)}`;
+            setIsLoading(false)
         }
 
-        const res = await callFetchJob(query);
-        if (res && res.data) {
-            setDisplayJob(res.data.result);
-            setTotal(res.data.meta.total)
-        }
-        setIsLoading(false);
     }
-
-
 
     const handleOnchangePage = (pagination: { current: number, pageSize: number }) => {
         if (pagination && pagination.current !== current) {
@@ -97,7 +78,7 @@ const JobCard = (props: IProps) => {
                     <Row gutter={[20, 20]}>
                         <Col span={24}>
                             <div className={isMobile ? styles["dflex-mobile"] : styles["dflex-pc"]}>
-                                <span className={styles["title"]}>Công Việc Mới Nhất</span>
+                                <span className={styles["title"]}>{total} việc làm đang tuyển dụng</span>
                             </div>
                         </Col>
 

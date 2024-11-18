@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { callFetchJob, callFetchResume, callFetchResumeByCompany } from '@/config/api';
+import { callFetchResume, callFetchResumeByCompany } from '@/config/api';
 import { IResume } from '@/types/backend';
 
 interface IState {
