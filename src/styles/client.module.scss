@@ -297,11 +297,12 @@
     .company {
         margin: 20px 0;
         color: #353535;
-        font-size: 27px;
+        // font-size: 27px;
         display: flex;
-        flex-direction: column;
-        justify-content: center;
+        // flex-direction: column;
+        // justify-content: center;
         width: 100%;
         align-items: center;
+        gap: 30px;
     }
 }

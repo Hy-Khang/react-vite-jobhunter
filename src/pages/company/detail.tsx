@@ -6,6 +6,7 @@ import styles from 'styles/client.module.scss';
 import parse from 'html-react-parser';
 import { Col, Divider, Row, Skeleton } from "antd";
 import { EnvironmentOutlined } from "@ant-design/icons";
+import JobCard from "@/components/client/card/company/job.card";
 
 
 const ClientCompanyDetailPage = (props: any) => {
@@ -39,19 +40,6 @@ const ClientCompanyDetailPage = (props: any) => {
                     {companyDetail && companyDetail.id &&
                         <>
                             <Col span={24} md={16}>
-                                <div className={styles["header"]}>
-                                    {companyDetail.name}
-                                </div>
-
-                                <div className={styles["location"]}>
-                                    <EnvironmentOutlined style={{ color: '#58aaab' }} />&nbsp;{(companyDetail?.address)}
-                                </div>
-
-                                <Divider />
-                                {parse(companyDetail?.description ?? "")}
-                            </Col>
-
-                            <Col span={24} md={8}>
                                 <div className={styles["company"]}>
                                     <div>
                                         <img
@@ -60,10 +48,28 @@ const ClientCompanyDetailPage = (props: any) => {
                                             src={`${import.meta.env.VITE_BACKEND_URL}/storage/company/${companyDetail?.logo}`}
                                         />
                                     </div>
+                                    {/* <div>
+                                            {companyDetail?.name}
+                                        </div> */}
                                     <div>
-                                        {companyDetail?.name}
+                                        <div className={styles["header"]}>
+                                            {companyDetail.name}
+                                        </div>
+
+                                        <div className={styles["location"]}>
+                                            <EnvironmentOutlined style={{ color: '#58aaab' }} />&nbsp;{(companyDetail?.address)}
+                                        </div>
                                     </div>
                                 </div>
+
+                                <Divider />
+                                {parse(companyDetail?.description ?? "")}
+                            </Col>
+
+                            <Col span={24} md={8} style={{ marginTop: 20 }}>
+                                <JobCard
+                                    showPagination={true}
+                                />
                             </Col>
                         </>
                     }

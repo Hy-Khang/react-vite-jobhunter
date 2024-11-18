@@ -11,7 +11,7 @@ export const ALL_PERMISSIONS = {
         CREATE: { method: "POST", apiPath: '/api/v1/jobs', module: "JOBS" },
         UPDATE: { method: "PUT", apiPath: '/api/v1/jobs', module: "JOBS" },
         DELETE: { method: "DELETE", apiPath: '/api/v1/jobs/{id}', module: "JOBS" },
-        GET_PAGINATE_BY_COMPANY: { method: "GET", apiPath: '/api/v1/jobs/by-company', module: "JOBS" },
+        GET_PAGINATE_BY_COMPANY: { method: "GET", apiPath: '/api/v1/jobs/by-user-company', module: "JOBS" },
     },
     PERMISSIONS: {
         GET_PAGINATE: { method: "GET", apiPath: '/api/v1/permissions', module: "PERMISSIONS" },
@@ -24,7 +24,7 @@ export const ALL_PERMISSIONS = {
         CREATE: { method: "POST", apiPath: '/api/v1/resumes', module: "RESUMES" },
         UPDATE: { method: "PUT", apiPath: '/api/v1/resumes', module: "RESUMES" },
         DELETE: { method: "DELETE", apiPath: '/api/v1/resumes/{id}', module: "RESUMES" },
-        GET_PAGINATE_BY_COMPANY: { method: "GET", apiPath: '/api/v1/resumes/by-company', module: "RESUMES" },
+        GET_PAGINATE_BY_COMPANY: { method: "GET", apiPath: '/api/v1/resumes/by-user-company', module: "RESUMES" },
     },
     ROLES: {
         GET_PAGINATE: { method: "GET", apiPath: '/api/v1/roles', module: "ROLES" },

@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { callFetchJob, callFetchJobByCompany } from '@/config/api';
+import { callFetchJob, callFetchJobByUserCompany } from '@/config/api';
 import { IJob } from '@/types/backend';
 
 interface IState {
@@ -24,7 +24,7 @@ export const fetchJob = createAsyncThunk(
 export const fetchJobByCompany = createAsyncThunk(
     'job/fetchJobByCompany',
     async ({ query }: { query: string }) => {
-        const response = await callFetchJobByCompany(query);
+        const response = await callFetchJobByUserCompany(query);
         return response;
     }
 )
