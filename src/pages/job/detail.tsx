@@ -1,12 +1,12 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from 'react';
-import { IJob } from "@/types/backend";
+import { ICompany, IJob, IJobCompany } from "@/types/backend";
 import { callFetchJobById } from "@/config/api";
 import styles from 'styles/client.module.scss';
 import parse from 'html-react-parser';
 import { Col, Divider, Row, Skeleton, Tag } from "antd";
-import { DollarOutlined, EnvironmentOutlined, HistoryOutlined } from "@ant-design/icons";
-import { getLocationName } from "@/config/utils";
+import { DollarOutlined, EnvironmentOutlined, ExportOutlined, HistoryOutlined } from "@ant-design/icons";
+import { convertSlug, getLocationName } from "@/config/utils";
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import ApplyModal from "@/components/client/modal/apply.modal";
@@ -22,6 +22,7 @@ const ClientJobDetailPage = (props: any) => {
     let location = useLocation();
     let params = new URLSearchParams(location.search);
     const id = params?.get("id"); // job id
+    const navigate = useNavigate();
 
     useEffect(() => {
         const init = async () => {
@@ -36,6 +37,13 @@ const ClientJobDetailPage = (props: any) => {
         }
         init();
     }, [id]);
+
+    const handleViewDetailJob = (item?: IJobCompany) => {
+        if (item?.name) {
+            const slug = convertSlug(item.name);
+            navigate(`/company/${slug}?id=${item.id}`)
+        }
+    }
 
     return (
         <div className={`${styles["container"]} ${styles["detail-job-section"]}`}>
@@ -80,16 +88,40 @@ const ClientJobDetailPage = (props: any) => {
                             </Col>
 
                             <Col span={24} md={8}>
-                                <div className={styles["company"]}>
-                                    <div>
+                                <div className={styles["job-company"]}>
+                                    <div
+                                        style={{ cursor: 'pointer' }}
+                                        onClick={() => handleViewDetailJob(jobDetail.company)}
+                                    >
                                         <img
                                             width={"200px"}
                                             alt="example"
                                             src={`${import.meta.env.VITE_BACKEND_URL}/storage/company/${jobDetail.company?.logo}`}
                                         />
                                     </div>
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            cursor: 'pointer',
+                                            fontSize: '16px',
+                                            gap: '10px',
+                                            color: '#69a8ff',
+                                            justifyItems: 'center'
+                                        }}
+                                        onClick={() => handleViewDetailJob(jobDetail.company)}
+                                    >
+                                        <a href="#">Xem chi tiết công ty</a>
+                                        <div>
+                                            <ExportOutlined style={{ color: '#69a8ff' }} />
+                                        </div>
+                                    </div>
                                     <div>
                                         {jobDetail.company?.name}
+                                    </div>
+                                    <div style={{ fontSize: '20px' }}>
+                                        <div className={styles["location"]}>
+                                            <EnvironmentOutlined style={{ color: '#58aaab' }} />&nbsp;{(jobDetail.company?.address)}
+                                        </div>
                                     </div>
                                 </div>
                             </Col>

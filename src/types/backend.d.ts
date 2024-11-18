@@ -50,6 +50,12 @@ export interface ICompany {
     updatedAt?: string;
 }
 
+export interface IJobCompany {
+    id: string;
+    name: string;
+    logo?: string;
+}
+
 export interface ISkill {
     id?: string;
     name?: string;
@@ -94,6 +100,7 @@ export interface IJob {
         id: string;
         name: string;
         logo?: string;
+        address: string;
     }
     location: string;
     salary: number;
