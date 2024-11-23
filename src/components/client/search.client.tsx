@@ -103,7 +103,7 @@ const SearchClient = () => {
                         />
                     </ProForm.Item>
                 </Col>
-                <Col span={12} md={4}>
+                <Col span={12} md={5}>
                     <ProForm.Item
                         name="location"
                     >
@@ -122,8 +122,8 @@ const SearchClient = () => {
                         />
                     </ProForm.Item>
                 </Col>
-                <Col span={12} md={4}>
-                    <Button type='primary' onClick={() => form.submit()}>Search</Button>
+                <Col span={12} md={3}>
+                    <Button type='primary' onClick={() => form.submit()} block>Search</Button>
                 </Col>
             </Row>
         </ProForm>

@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from 'react';
-import { ICompany, IJob, IJobCompany } from "@/types/backend";
+import { IJob, IJobCompany } from "@/types/backend";
 import { callFetchJobById } from "@/config/api";
 import styles from 'styles/client.module.scss';
 import parse from 'html-react-parser';
@@ -118,7 +118,7 @@ const ClientJobDetailPage = (props: any) => {
                                     <div>
                                         {jobDetail.company?.name}
                                     </div>
-                                    <div style={{ fontSize: '20px' }}>
+                                    <div style={{ fontSize: '16px' }}>
                                         <div className={styles["location"]}>
                                             <EnvironmentOutlined style={{ color: '#58aaab' }} />&nbsp;{(jobDetail.company?.address)}
                                         </div>

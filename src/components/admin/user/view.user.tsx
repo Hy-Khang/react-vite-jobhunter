@@ -10,6 +10,7 @@ interface IProps {
 }
 const ViewDetailUser = (props: IProps) => {
     const { onClose, open, dataInit, setDataInit } = props;
+    console.log("dataInit View dUser: ", dataInit);
 
     return (
         <>
@@ -29,7 +30,7 @@ const ViewDetailUser = (props: IProps) => {
                     <Descriptions.Item label="Tuổi">{dataInit?.age}</Descriptions.Item>
 
                     <Descriptions.Item label="Vai trò" >
-                        <Badge status="processing" text={<>{dataInit?.role}</>} />
+                        <Badge status="processing" text={<>{dataInit?.role?.name}</>} />
                     </Descriptions.Item>
                     <Descriptions.Item label="Địa chỉ" >{dataInit?.address}</Descriptions.Item>
 

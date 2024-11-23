@@ -30,7 +30,6 @@ const JobCard = (props: IProps) => {
     const [filter, setFilter] = useState("");
     const [sortQuery, setSortQuery] = useState("sort=updatedAt,desc");
     const navigate = useNavigate();
-    const [searchParams, setSearchParams] = useSearchParams();
     const location = useLocation();
 
     let params = new URLSearchParams(location.search);
@@ -46,7 +45,6 @@ const JobCard = (props: IProps) => {
 
         if (id) {
             const res = await callFetchJobByCompanyId(id, query);
-            console.log(">>> check res:", res);
             if (res?.data) {
                 setDisplayJob(res.data.result);
                 setTotal(res.data.meta.total);

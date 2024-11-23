@@ -55,7 +55,13 @@ const UserPage = () => {
             render: (text, record, index) => {
                 return (
                     <>
-                        {(index + 1) + (meta.page - 1) * (meta.pageSize)}
+                        <div style={{ cursor: 'pointer' }}
+                            onClick={() => {
+                                setOpenViewDetail(true);
+                                setDataInit(record);
+                            }}>
+                            {(index + 1) + (meta.page - 1) * (meta.pageSize)}
+                        </div>
                     </>)
             },
             hideInSearch: true,
