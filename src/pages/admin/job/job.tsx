@@ -29,7 +29,8 @@ const JobPage = () => {
     const handleDeleteJob = async (id: string | undefined) => {
         if (id) {
             const res = await callDeleteJob(id);
-            if (res && res.data) {
+
+            if (res && +res.statusCode === 200) {
                 message.success('Xóa Job thành công');
                 reloadTable();
             } else {
@@ -260,13 +261,18 @@ const JobPage = () => {
                     rowSelection={false}
                     toolBarRender={(_action, _rows): any => {
                         return (
-                            <Button
-                                icon={<PlusOutlined />}
-                                type="primary"
-                                onClick={() => navigate('upsert')}
+                            <Access
+                                permission={[ALL_PERMISSIONS.JOBS.CREATE]}
+                                hideChildren
                             >
-                                Thêm mới
-                            </Button>
+                                <Button
+                                    icon={<PlusOutlined />}
+                                    type="primary"
+                                    onClick={() => navigate('upsert')}
+                                >
+                                    Thêm mới
+                                </Button>
+                            </Access>
                         );
                     }}
                 />

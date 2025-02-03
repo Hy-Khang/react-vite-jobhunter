@@ -2,17 +2,17 @@ import DataTable from "@/components/client/data-table";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { IResume } from "@/types/backend";
 import { ActionType, ProColumns, ProFormSelect } from '@ant-design/pro-components';
-import { Space, message, notification } from "antd";
+import { Popconfirm, Space, message, notification } from "antd";
 import { useState, useRef } from 'react';
 import dayjs from 'dayjs';
-import { callDeleteResume } from "@/config/api";
+import { callDeleteResume, callDownloadFile } from "@/config/api";
 import queryString from 'query-string';
 import { fetchResume, fetchResumeByCompany } from "@/redux/slice/resumeSlide";
 import ViewDetailResume from "@/components/admin/resume/view.resume";
 import { ALL_PERMISSIONS } from "@/config/permissions";
 import Access from "@/components/share/access";
 import { sfIn } from "spring-filter-query-builder";
-import { EditOutlined, FolderViewOutlined } from "@ant-design/icons";
+import { DeleteOutlined, DownloadOutlined, EditOutlined, FolderViewOutlined } from "@ant-design/icons";
 
 const ResumePage = () => {
     const tableRef = useRef<ActionType>();
@@ -40,6 +40,17 @@ const ResumePage = () => {
                     description: res.message
                 });
             }
+        }
+    }
+
+    const handleDownloadResume = async (url: string | undefined) => {
+        if (url) {
+            const res = await callDownloadFile(url, "resume");
+        } else {
+            notification.error({
+                message: 'Error',
+                description: 'Có lỗi xảy ra'
+            });
         }
     }
 
@@ -123,6 +134,24 @@ const ResumePage = () => {
             width: 100,
             render: (_value, entity, _index, _action) => (
                 <Space>
+                    <Popconfirm
+                        placement="leftTop"
+                        title={"Xác nhận tải resume"}
+                        description={"Bạn có chắc chắn muốn tải resume này ?"}
+                        onConfirm={() => handleDownloadResume(entity.url)}
+                        okText="Xác nhận"
+                        cancelText="Hủy"
+                    >
+                        <span style={{ cursor: "pointer", margin: "0 10px" }}>
+                            <DownloadOutlined
+                                style={{
+                                    fontSize: 20,
+                                    color: '#00d16e ',
+                                }}
+                            />
+                        </span>
+                    </Popconfirm>
+
                     <EditOutlined
                         style={{
                             fontSize: 20,

@@ -49,8 +49,10 @@ const LayoutAdmin = () => {
             )
 
             const viewUser = permissions?.find(item =>
-                item.apiPath === ALL_PERMISSIONS.USERS.GET_PAGINATE.apiPath
-                && item.method === ALL_PERMISSIONS.USERS.GET_PAGINATE.method
+                (item.apiPath === ALL_PERMISSIONS.USERS.GET_PAGINATE.apiPath
+                    && item.method === ALL_PERMISSIONS.USERS.GET_PAGINATE.method) ||
+                (item.apiPath === ALL_PERMISSIONS.USERS.GET_PAGINATE_BY_COMPANY.apiPath
+                    && item.method === ALL_PERMISSIONS.USERS.GET_PAGINATE_BY_COMPANY.method)
             )
 
             const viewJob = permissions?.find(item =>

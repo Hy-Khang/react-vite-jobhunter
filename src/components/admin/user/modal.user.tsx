@@ -2,9 +2,10 @@ import { ModalForm, ProForm, ProFormDigit, ProFormSelect, ProFormText } from "@a
 import { Col, Form, Row, message, notification } from "antd";
 import { isMobile } from 'react-device-detect';
 import { useState, useEffect } from "react";
-import { callCreateUser, callFetchCompany, callFetchRole, callUpdateUser } from "@/config/api";
+import { callCreateUser, callFetchCompany, callFetchCompanyByUser, callFetchRole, callUpdateUser } from "@/config/api";
 import { IUser } from "@/types/backend";
 import { DebounceSelect } from "./debouce.select";
+import { useAppSelector } from "@/redux/hooks";
 
 interface IProps {
     openModal: boolean;
@@ -26,6 +27,9 @@ const ModalUser = (props: IProps) => {
     const [roles, setRoles] = useState<ICompanySelect[]>([]);
 
     const [form] = Form.useForm();
+
+    // modify
+    const roleUser = useAppSelector(state => state.account.user.role);
 
     useEffect(() => {
         if (dataInit?.id) {
@@ -121,9 +125,17 @@ const ModalUser = (props: IProps) => {
         setOpenModal(false);
     }
 
+
     // Usage of DebounceSelect
     async function fetchCompanyList(name: string): Promise<ICompanySelect[]> {
-        const res = await callFetchCompany(`page=1&size=100&name=/${name}/i`);
+        //const res = await callFetchCompany(`page=1&size=100&name=/${name}/i`);
+        let res;
+        if (roleUser?.name === "SUPER_ADMIN") {
+            res = await callFetchCompany(`page=1&size=100&name ~ '${name}'`);
+        }
+        else {
+            res = await callFetchCompanyByUser(`page=1&size=100&name ~ '${name}'`);
+        }
         if (res && res.data) {
             const list = res.data.result;
             const temp = list.map(item => {

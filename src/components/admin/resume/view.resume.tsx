@@ -3,6 +3,7 @@ import { IResume } from "@/types/backend";
 import { Badge, Button, Descriptions, Drawer, Form, Select, message, notification } from "antd";
 import dayjs from 'dayjs';
 import { useState, useEffect } from 'react';
+import ModalResume from "./modal.resume";
 const { Option } = Select;
 
 interface IProps {
@@ -13,6 +14,7 @@ interface IProps {
     reloadTable: () => void;
 }
 const ViewDetailResume = (props: IProps) => {
+    const [openModal, setOpenModal] = useState<boolean>(false);
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
     const { onClose, open, dataInit, setDataInit, reloadTable } = props;
     const [form] = Form.useForm();
@@ -21,20 +23,24 @@ const ViewDetailResume = (props: IProps) => {
         setIsSubmit(true);
 
         const status = form.getFieldValue('status');
-        const res = await callUpdateResumeStatus(dataInit?.id, status)
-        if (res.data) {
-            message.success("Update Resume status thành công!");
-            setDataInit(null);
-            onClose(false);
-            reloadTable();
+        if (status === "APPROVED") {
+            setOpenModal(true)
         } else {
-            notification.error({
-                message: 'Có lỗi xảy ra',
-                description: res.message
-            });
-        }
+            const res = await callUpdateResumeStatus(dataInit?.id, status)
+            if (res.data) {
+                message.success("Update Resume status thành công!");
+                setDataInit(null);
+                onClose(false);
+                reloadTable();
+            } else {
+                notification.error({
+                    message: 'Có lỗi xảy ra',
+                    description: res.message
+                });
+            }
 
-        setIsSubmit(false);
+            setIsSubmit(false);
+        }
     }
 
     useEffect(() => {
@@ -55,11 +61,11 @@ const ViewDetailResume = (props: IProps) => {
                 maskClosable={false}
                 destroyOnClose
                 extra={
-
-                    <Button loading={isSubmit} type="primary" onClick={handleChangeStatus}>
-                        Change Status
-                    </Button>
-
+                    <>
+                        <Button loading={isSubmit} type="primary" onClick={handleChangeStatus}>
+                            Change Status
+                        </Button>
+                    </>
                 }
             >
                 <Descriptions title="" bordered column={2} layout="vertical">
@@ -94,9 +100,17 @@ const ViewDetailResume = (props: IProps) => {
                     </Descriptions.Item>
                     <Descriptions.Item label="Ngày tạo">{dataInit && dataInit.createdAt ? dayjs(dataInit.createdAt).format('DD-MM-YYYY HH:mm:ss') : ""}</Descriptions.Item>
                     <Descriptions.Item label="Ngày sửa">{dataInit && dataInit.updatedAt ? dayjs(dataInit.updatedAt).format('DD-MM-YYYY HH:mm:ss') : ""}</Descriptions.Item>
-
                 </Descriptions>
             </Drawer>
+            <ModalResume
+                openModal={openModal}
+                setOpenModal={setOpenModal}
+                reloadTable={reloadTable}
+                dataInit={dataInit}
+                setDataInit={setDataInit}
+                setIsSubmit={setIsSubmit}
+                onClose={onClose}
+            />
         </>
     )
 }

@@ -10,7 +10,6 @@ interface IProps {
 }
 const ViewDetailUser = (props: IProps) => {
     const { onClose, open, dataInit, setDataInit } = props;
-    console.log("dataInit View dUser: ", dataInit);
 
     return (
         <>

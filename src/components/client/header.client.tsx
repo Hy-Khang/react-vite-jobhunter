@@ -47,15 +47,13 @@ const Header = (props: any) => {
         }
     ];
 
-
-
     const onClick: MenuProps['onClick'] = (e) => {
         setCurrent(e.key);
     };
 
     const handleLogout = async () => {
         const res = await callLogout();
-        if (res && res && +res.statusCode === 200) {
+        if (res && +res.statusCode === 200) {
             dispatch(setLogoutAction({}));
             message.success('Đăng xuất thành công');
             navigate('/')

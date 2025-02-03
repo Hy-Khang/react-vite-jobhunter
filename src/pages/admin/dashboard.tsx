@@ -1,4 +1,4 @@
-import { callFetchCompany, callFetchJob, callFetchUser } from "@/config/api";
+import { callFetchCompany, callFetchCompanyByUser, callFetchJob, callFetchJobByUserCompany, callFetchUser, callFetchUserByCompany } from "@/config/api";
 import { useAppSelector } from "@/redux/hooks";
 import { ICompany } from "@/types/backend";
 import { Card, Col, Row, Statistic } from "antd";
@@ -10,6 +10,9 @@ const DashboardPage = () => {
     const [users, setUsers] = useState(0);
     const [jobs, setJobs] = useState(0);
 
+    // modify
+    const role = useAppSelector(state => state.account.user.role);
+
     useEffect(() => {
         fetchData();
     }, []);
@@ -20,14 +23,30 @@ const DashboardPage = () => {
         const resUser = await callFetchUser(query);
         const resJob = await callFetchJob(query);
 
-        if (resCompany && resCompany.data) {
-            setCompanies(resCompany.data.meta.total)
-        }
-        if (resUser && resUser.data) {
-            setUsers(resUser.data.meta.total)
-        }
-        if (resJob && resJob.data) {
-            setJobs(resJob.data.meta.total)
+        const resCompanyUser = await callFetchCompanyByUser(query);
+        const resUserCompany = await callFetchUserByCompany(query);
+        const resJobCompany = await callFetchJobByUserCompany(query);
+
+        if (role?.name === "SUPER_ADMIN") {
+            if (resCompany && resCompany.data) {
+                setCompanies(resCompany.data.meta.total)
+            }
+            if (resUser && resUser.data) {
+                setUsers(resUser.data.meta.total)
+            }
+            if (resJob && resJob.data) {
+                setJobs(resJob.data.meta.total)
+            }
+        } else {
+            if (resCompanyUser && resCompanyUser.data) {
+                setCompanies(resCompanyUser.data.meta.total)
+            }
+            if (resUserCompany && resUserCompany.data) {
+                setUsers(resUserCompany.data.meta.total)
+            }
+            if (resJobCompany && resJobCompany.data) {
+                setJobs(resJobCompany.data.meta.total)
+            }
         }
     }
 

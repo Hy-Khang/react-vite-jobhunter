@@ -1,6 +1,6 @@
 import DataTable from "@/components/client/data-table";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { fetchUser } from "@/redux/slice/userSlide";
+import { fetchUser, fetchUserByCompany } from "@/redux/slice/userSlide";
 import { IUser } from "@/types/backend";
 import { DeleteOutlined, EditOutlined, PlusOutlined, EyeOutlined } from "@ant-design/icons";
 import { ActionType, ProColumns } from '@ant-design/pro-components';
@@ -27,10 +27,13 @@ const UserPage = () => {
     const users = useAppSelector(state => state.user.result);
     const dispatch = useAppDispatch();
 
+    // modify
+    const role = useAppSelector(state => state.account.user.role);
+
     const handleDeleteUser = async (id: string | undefined) => {
         if (id) {
             const res = await callDeleteUser(id);
-            if (+res.statusCode === 200) {
+            if (res && +res.statusCode === 200) {
                 message.success('Xóa User thành công');
                 reloadTable();
             } else {
@@ -212,7 +215,7 @@ const UserPage = () => {
     return (
         <div>
             <Access
-                permission={[ALL_PERMISSIONS.USERS.GET_PAGINATE]}
+                permission={[ALL_PERMISSIONS.USERS.GET_PAGINATE, ALL_PERMISSIONS.USERS.GET_PAGINATE_BY_COMPANY]}
             >
                 <DataTable<IUser>
                     actionRef={tableRef}
@@ -223,7 +226,8 @@ const UserPage = () => {
                     dataSource={users}
                     request={async (params, sort, filter): Promise<any> => {
                         const query = buildQuery(params, sort, filter);
-                        dispatch(fetchUser({ query }))
+                        //dispatch(fetchUser({ query }))
+                        dispatch(role?.name === "SUPER_ADMIN" ? fetchUser({ query }) : fetchUserByCompany({ query }))
                     }}
                     scroll={{ x: true }}
                     pagination={

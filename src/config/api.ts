@@ -43,7 +43,33 @@ export const callUploadSingleFile = (file: any, folderType: string) => {
     });
 }
 
+/**
+ * Download single file
+ */
+export const callDownloadFile = (fileName: string, folder: string) => {
+    return axios({
+        method: 'get',
+        url: '/api/v1/files',
+        params: { fileName, folder },
+        responseType: 'blob', // Để tải file dưới dạng binary
+    }).then((response) => {
+        // Tạo URL từ blob
+        const url = window.URL.createObjectURL(new Blob([response.data]));
+        const link = document.createElement('a');
+        link.href = url;
 
+        // Đặt tên file tải về
+        link.setAttribute('download', fileName);
+
+        // Kích hoạt tải file
+        document.body.appendChild(link);
+        link.click();
+
+        // Cleanup
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    });
+};
 
 
 /**
@@ -114,6 +140,14 @@ export const callDeleteUser = (id: string) => {
 
 export const callFetchUser = (query: string) => {
     return axios.get<IBackendRes<IModelPaginate<IUser>>>(`/api/v1/users?${query}`);
+}
+
+export const callFetchUserById = (id: string) => {
+    return axios.get<IBackendRes<IUser>>(`/api/v1/users/${id}`);
+}
+
+export const callFetchUserByCompany = (query: string) => {
+    return axios.get<IBackendRes<IModelPaginate<IUser>>>(`/api/v1/users/by-company?${query}`);
 }
 
 /**
@@ -187,6 +221,10 @@ export const callFetchResumeByUser = () => {
 
 export const callFetchResumeByCompany = (query: string) => {
     return axios.get<IBackendRes<IModelPaginate<IResume>>>(`/api/v1/resumes/by-user-company?${query}`);
+}
+
+export const callSendEmailResume = (id: any, timeEmail: any) => {
+    return axios.post(`/api/v1/resumes/send-email`, { id, timeEmail })
 }
 
 /**

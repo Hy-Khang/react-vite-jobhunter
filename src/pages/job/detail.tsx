@@ -118,11 +118,11 @@ const ClientJobDetailPage = (props: any) => {
                                     <div>
                                         {jobDetail.company?.name}
                                     </div>
-                                    <div style={{ fontSize: '16px' }}>
+                                    {/* <div style={{ fontSize: '16px' }}>
                                         <div className={styles["location"]}>
                                             <EnvironmentOutlined style={{ color: '#58aaab' }} />&nbsp;{(jobDetail.company?.address)}
                                         </div>
-                                    </div>
+                                    </div> */}
                                 </div>
                             </Col>
                         </>

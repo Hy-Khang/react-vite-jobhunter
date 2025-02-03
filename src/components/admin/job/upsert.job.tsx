@@ -1,18 +1,19 @@
-import { Breadcrumb, Col, ConfigProvider, Divider, Form, Row, message, notification } from "antd";
+import { Breadcrumb, Col, ConfigProvider, DatePicker, Divider, Form, Row, message, notification } from "antd";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { DebounceSelect } from "../user/debouce.select";
-import { FooterToolbar, ProForm, ProFormDatePicker, ProFormDigit, ProFormSelect, ProFormSwitch, ProFormText } from "@ant-design/pro-components";
+import { FooterToolbar, ProForm, ProFormDatePicker, ProFormDateRangePicker, ProFormDigit, ProFormSelect, ProFormSwitch, ProFormText } from "@ant-design/pro-components";
 import styles from 'styles/admin.module.scss';
 import { LOCATION_LIST, SKILLS_LIST } from "@/config/utils";
 import { ICompanySelect } from "../user/modal.user";
 import { useState, useEffect } from 'react';
-import { callCreateJob, callFetchAllSkill, callFetchCompany, callFetchJobById, callUpdateJob } from "@/config/api";
+import { callCreateJob, callFetchAllSkill, callFetchCompany, callFetchCompanyByUser, callFetchJobById, callUpdateJob } from "@/config/api";
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { CheckSquareOutlined } from "@ant-design/icons";
 import enUS from 'antd/lib/locale/en_US';
 import dayjs from 'dayjs';
 import { IJob, ISkill } from "@/types/backend";
+import { useAppSelector } from "@/redux/hooks";
 
 interface ISkillSelect {
     label: string;
@@ -33,6 +34,9 @@ const ViewUpsertJob = (props: any) => {
     const [dataUpdate, setDataUpdate] = useState<IJob | null>(null);
     const [form] = Form.useForm();
 
+    // modify
+    const role = useAppSelector(state => state.account.user.role);
+
     useEffect(() => {
         const init = async () => {
             const temp = await fetchSkillList();
@@ -50,6 +54,7 @@ const ViewUpsertJob = (props: any) => {
                             key: res.data.company?.id
                         }
                     ])
+
 
                     //skills
                     const temp: any = res.data?.skills?.map((item: ISkill) => {
@@ -77,7 +82,14 @@ const ViewUpsertJob = (props: any) => {
 
     // Usage of DebounceSelect
     async function fetchCompanyList(name: string): Promise<ICompanySelect[]> {
-        const res = await callFetchCompany(`page=1&size=100&name ~ '${name}'`);
+        let res;
+        if (role?.name === "SUPER_ADMIN") {
+            res = await callFetchCompany(`page=1&size=100&name ~ '${name}'`);
+        }
+        else {
+            res = await callFetchCompanyByUser(`page=1&size=100&name ~ '${name}'`);
+        }
+
         if (res && res.data) {
             const list = res.data.result;
             const temp = list.map(item => {
@@ -180,7 +192,7 @@ const ViewUpsertJob = (props: any) => {
         }
     }
 
-
+    const { RangePicker } = DatePicker;
 
     return (
         <div className={styles["upsert-job-container"]}>
@@ -326,6 +338,7 @@ const ViewUpsertJob = (props: any) => {
                                         format: 'DD/MM/YYYY',
 
                                     }}
+                                    width="lg"
                                     rules={[{ required: true, message: 'Vui lòng chọn ngày cấp' }]}
                                     placeholder="dd/mm/yyyy"
                                 />
@@ -339,7 +352,7 @@ const ViewUpsertJob = (props: any) => {
                                         format: 'DD/MM/YYYY',
 
                                     }}
-                                    // width="auto"
+                                    width="lg"
                                     rules={[{ required: true, message: 'Vui lòng chọn ngày cấp' }]}
                                     placeholder="dd/mm/yyyy"
                                 />
